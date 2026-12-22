@@ -1,0 +1,1 @@
+create unique index profiles_mobile_unique on public.profiles (mobile) where mobile <> '';

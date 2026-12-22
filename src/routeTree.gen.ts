@@ -10,33 +10,135 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as WeatherRouteImport } from './routes/weather'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedSoilTestingRouteImport } from './routes/_authenticated/soil-testing'
+import { Route as AuthenticatedSoilRequestsIndexRouteImport } from './routes/_authenticated/soil-requests.index'
+import { Route as AuthenticatedSoilRequestsIdRouteImport } from './routes/_authenticated/soil-requests.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeatherRoute = WeatherRouteImport.update({
+  id: '/weather',
+  path: '/weather',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedSoilTestingRoute =
+  AuthenticatedSoilTestingRouteImport.update({
+    id: '/soil-testing',
+    path: '/soil-testing',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSoilRequestsIndexRoute =
+  AuthenticatedSoilRequestsIndexRouteImport.update({
+    id: '/soil-requests/',
+    path: '/soil-requests/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedSoilRequestsIdRoute =
+  AuthenticatedSoilRequestsIdRouteImport.update({
+    id: '/soil-requests/$id',
+    path: '/soil-requests/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/help': typeof HelpRoute
+  '/weather': typeof WeatherRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/soil-testing': typeof AuthenticatedSoilTestingRoute
+  '/soil-requests/$id': typeof AuthenticatedSoilRequestsIdRoute
+  '/soil-requests/': typeof AuthenticatedSoilRequestsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/help': typeof HelpRoute
+  '/weather': typeof WeatherRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/soil-testing': typeof AuthenticatedSoilTestingRoute
+  '/soil-requests/$id': typeof AuthenticatedSoilRequestsIdRoute
+  '/soil-requests': typeof AuthenticatedSoilRequestsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/help': typeof HelpRoute
+  '/weather': typeof WeatherRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/soil-testing': typeof AuthenticatedSoilTestingRoute
+  '/_authenticated/soil-requests/$id': typeof AuthenticatedSoilRequestsIdRoute
+  '/_authenticated/soil-requests/': typeof AuthenticatedSoilRequestsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/help'
+    | '/weather'
+    | '/dashboard'
+    | '/soil-testing'
+    | '/soil-requests/$id'
+    | '/soil-requests/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/help'
+    | '/weather'
+    | '/dashboard'
+    | '/soil-testing'
+    | '/soil-requests/$id'
+    | '/soil-requests'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/help'
+    | '/weather'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/soil-testing'
+    | '/_authenticated/soil-requests/$id'
+    | '/_authenticated/soil-requests/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  HelpRoute: typeof HelpRoute
+  WeatherRoute: typeof WeatherRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +150,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/weather': {
+      id: '/weather'
+      path: '/weather'
+      fullPath: '/weather'
+      preLoaderRoute: typeof WeatherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/soil-testing': {
+      id: '/_authenticated/soil-testing'
+      path: '/soil-testing'
+      fullPath: '/soil-testing'
+      preLoaderRoute: typeof AuthenticatedSoilTestingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/soil-requests/': {
+      id: '/_authenticated/soil-requests/'
+      path: '/soil-requests'
+      fullPath: '/soil-requests/'
+      preLoaderRoute: typeof AuthenticatedSoilRequestsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/soil-requests/$id': {
+      id: '/_authenticated/soil-requests/$id'
+      path: '/soil-requests/$id'
+      fullPath: '/soil-requests/$id'
+      preLoaderRoute: typeof AuthenticatedSoilRequestsIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedSoilTestingRoute: typeof AuthenticatedSoilTestingRoute
+  AuthenticatedSoilRequestsIdRoute: typeof AuthenticatedSoilRequestsIdRoute
+  AuthenticatedSoilRequestsIndexRoute: typeof AuthenticatedSoilRequestsIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedSoilTestingRoute: AuthenticatedSoilTestingRoute,
+  AuthenticatedSoilRequestsIdRoute: AuthenticatedSoilRequestsIdRoute,
+  AuthenticatedSoilRequestsIndexRoute: AuthenticatedSoilRequestsIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  HelpRoute: HelpRoute,
+  WeatherRoute: WeatherRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

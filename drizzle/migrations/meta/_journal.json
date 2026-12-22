@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797934867142,
+      "tag": "0000_vyavasaya_sahayak_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797934929477,
+      "tag": "0001_unique_mobile",
+      "breakpoints": true
+    }
+  ]
+}
