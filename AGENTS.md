@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Every user-facing string goes through `L(english, telugu)` from `src/lib/i18n.tsx`; never ship a string in one language only. Why: the app must work fully in Telugu and English.
+- Sign-in uses a synthetic email derived from the mobile number (`src/lib/mobile-login.ts`); never call auth with a raw mobile or collect an email. Why: farmers sign in with mobile number and password.
+- Business rules (soil explanation, crop recommendation, yield baseline, voice commands) live as pure functions in `src/lib/*.ts`, tested in `src/test/rules.test.ts`. Why: they must stay testable without the UI.
+- Roles are enforced by database policies; client role checks only show or hide screens. Why: the browser reads data directly under row-level security.

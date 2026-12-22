@@ -17,6 +17,12 @@ function check<T>(res: { data: T; error: { message: string } | null }): T {
   return res.data;
 }
 
+/** For list queries: never null. */
+function list<T>(res: { data: T[] | null; error: { message: string } | null }): T[] {
+  if (res.error) throw new Error(res.error.message);
+  return res.data ?? [];
+}
+
 export const meQueryOptions = queryOptions({
   queryKey: ["me"],
   staleTime: 60_000,
@@ -32,7 +38,7 @@ export const meQueryOptions = queryOptions({
     return {
       id: uid,
       profile: check(profile),
-      roles: check(roles).map((r) => r.role),
+      roles: list(roles).map((r) => r.role),
       centreId: check(staff)?.centre_id ?? null,
     };
   },
@@ -40,7 +46,7 @@ export const meQueryOptions = queryOptions({
 
 export const centresQueryOptions = queryOptions({
   queryKey: ["centres"],
-  queryFn: async () => check(await supabase.from("rbk_centres").select("*").order("district").order("name")),
+  queryFn: async () => list(await supabase.from("rbk_centres").select("*").order("district").order("name")),
 });
 
 export const myRequestsQueryOptions = queryOptions({
@@ -48,7 +54,7 @@ export const myRequestsQueryOptions = queryOptions({
   queryFn: async () => {
     const { data } = await supabase.auth.getSession();
     const uid = data.session?.user.id ?? "";
-    return check(
+    return list(
       await supabase
         .from("soil_requests")
         .select("id, request_code, status, village, created_at, centre:rbk_centres(name), report:soil_reports(id, ph, nitrogen_kg_ha, phosphorus_kg_ha, potassium_kg_ha)")
@@ -73,17 +79,20 @@ export const requestDetailQueryOptions = (id: string) =>
       ),
   });
 
-export const staffRequestsQueryOptions = queryOptions({
-  queryKey: ["soil-requests", "staff"],
-  queryFn: async () =>
-    check(
-      await supabase
+/** Requests for one RBK centre, or every request when centreId is null (admins). */
+export const staffRequestsQueryOptions = (centreId: string | null) =>
+  queryOptions({
+    queryKey: ["soil-requests", "staff", centreId],
+    queryFn: async () => {
+      let q = supabase
         .from("soil_requests")
         .select("*, farmer:profiles(full_name, mobile, village), centre:rbk_centres(name), report:soil_reports(id)")
         .order("created_at", { ascending: false })
-        .limit(200),
-    ),
-});
+        .limit(200);
+      if (centreId) q = q.eq("centre_id", centreId);
+      return list(await q);
+    },
+  });
 
 export const adminOverviewQueryOptions = queryOptions({
   queryKey: ["admin", "overview"],
@@ -104,7 +113,7 @@ export const adminOverviewQueryOptions = queryOptions({
         .order("created_at", { ascending: false })
         .limit(15),
     ]);
-    return { accounts, requests, reports, centres, activity: check(activity) };
+    return { accounts, requests, reports, centres, activity: list(activity) };
   },
 });
 
@@ -115,14 +124,14 @@ export const adminAccountsQueryOptions = (search: string) =>
       let q = supabase.from("profiles").select("*").order("created_at", { ascending: false }).limit(50);
       const term = search.replace(/[%,()]/g, "").trim();
       if (term) q = q.or(`full_name.ilike.%${term}%,mobile.ilike.%${term}%,village.ilike.%${term}%`);
-      const profiles = check(await q);
+      const profiles = list(await q);
       const ids = profiles.map((p) => p.id);
       const [roles, staff] = await Promise.all([
         supabase.from("user_roles").select("user_id, role").in("user_id", ids),
         supabase.from("rbk_staff").select("user_id, centre_id").in("user_id", ids),
       ]);
-      const roleRows = check(roles);
-      const staffRows = check(staff);
+      const roleRows = list(roles);
+      const staffRows = list(staff);
       return profiles.map((p) => ({
         ...p,
         roles: roleRows.filter((r) => r.user_id === p.id).map((r) => r.role),

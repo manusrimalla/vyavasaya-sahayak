@@ -14,8 +14,12 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as WeatherRouteImport } from './routes/weather'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedCropRecommendationRouteImport } from './routes/_authenticated/crop-recommendation'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedRbkRouteImport } from './routes/_authenticated/rbk'
 import { Route as AuthenticatedSoilTestingRouteImport } from './routes/_authenticated/soil-testing'
+import { Route as AuthenticatedYieldPredictionRouteImport } from './routes/_authenticated/yield-prediction'
 import { Route as AuthenticatedSoilRequestsIndexRouteImport } from './routes/_authenticated/soil-requests.index'
 import { Route as AuthenticatedSoilRequestsIdRouteImport } from './routes/_authenticated/soil-requests.$id'
 
@@ -43,15 +47,37 @@ const WeatherRoute = WeatherRouteImport.update({
   path: '/weather',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCropRecommendationRoute =
+  AuthenticatedCropRecommendationRouteImport.update({
+    id: '/crop-recommendation',
+    path: '/crop-recommendation',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRbkRoute = AuthenticatedRbkRouteImport.update({
+  id: '/rbk',
+  path: '/rbk',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedSoilTestingRoute =
   AuthenticatedSoilTestingRouteImport.update({
     id: '/soil-testing',
     path: '/soil-testing',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedYieldPredictionRoute =
+  AuthenticatedYieldPredictionRouteImport.update({
+    id: '/yield-prediction',
+    path: '/yield-prediction',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedSoilRequestsIndexRoute =
@@ -72,8 +98,12 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/help': typeof HelpRoute
   '/weather': typeof WeatherRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/crop-recommendation': typeof AuthenticatedCropRecommendationRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/rbk': typeof AuthenticatedRbkRoute
   '/soil-testing': typeof AuthenticatedSoilTestingRoute
+  '/yield-prediction': typeof AuthenticatedYieldPredictionRoute
   '/soil-requests/$id': typeof AuthenticatedSoilRequestsIdRoute
   '/soil-requests/': typeof AuthenticatedSoilRequestsIndexRoute
 }
@@ -82,8 +112,12 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/help': typeof HelpRoute
   '/weather': typeof WeatherRoute
+  '/admin': typeof AuthenticatedAdminRoute
+  '/crop-recommendation': typeof AuthenticatedCropRecommendationRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/rbk': typeof AuthenticatedRbkRoute
   '/soil-testing': typeof AuthenticatedSoilTestingRoute
+  '/yield-prediction': typeof AuthenticatedYieldPredictionRoute
   '/soil-requests/$id': typeof AuthenticatedSoilRequestsIdRoute
   '/soil-requests': typeof AuthenticatedSoilRequestsIndexRoute
 }
@@ -94,8 +128,12 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/help': typeof HelpRoute
   '/weather': typeof WeatherRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/crop-recommendation': typeof AuthenticatedCropRecommendationRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/rbk': typeof AuthenticatedRbkRoute
   '/_authenticated/soil-testing': typeof AuthenticatedSoilTestingRoute
+  '/_authenticated/yield-prediction': typeof AuthenticatedYieldPredictionRoute
   '/_authenticated/soil-requests/$id': typeof AuthenticatedSoilRequestsIdRoute
   '/_authenticated/soil-requests/': typeof AuthenticatedSoilRequestsIndexRoute
 }
@@ -106,8 +144,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/help'
     | '/weather'
+    | '/admin'
+    | '/crop-recommendation'
     | '/dashboard'
+    | '/rbk'
     | '/soil-testing'
+    | '/yield-prediction'
     | '/soil-requests/$id'
     | '/soil-requests/'
   fileRoutesByTo: FileRoutesByTo
@@ -116,8 +158,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/help'
     | '/weather'
+    | '/admin'
+    | '/crop-recommendation'
     | '/dashboard'
+    | '/rbk'
     | '/soil-testing'
+    | '/yield-prediction'
     | '/soil-requests/$id'
     | '/soil-requests'
   id:
@@ -127,8 +173,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/help'
     | '/weather'
+    | '/_authenticated/admin'
+    | '/_authenticated/crop-recommendation'
     | '/_authenticated/dashboard'
+    | '/_authenticated/rbk'
     | '/_authenticated/soil-testing'
+    | '/_authenticated/yield-prediction'
     | '/_authenticated/soil-requests/$id'
     | '/_authenticated/soil-requests/'
   fileRoutesById: FileRoutesById
@@ -178,6 +228,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WeatherRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/crop-recommendation': {
+      id: '/_authenticated/crop-recommendation'
+      path: '/crop-recommendation'
+      fullPath: '/crop-recommendation'
+      preLoaderRoute: typeof AuthenticatedCropRecommendationRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/dashboard': {
       id: '/_authenticated/dashboard'
       path: '/dashboard'
@@ -185,11 +249,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/rbk': {
+      id: '/_authenticated/rbk'
+      path: '/rbk'
+      fullPath: '/rbk'
+      preLoaderRoute: typeof AuthenticatedRbkRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/soil-testing': {
       id: '/_authenticated/soil-testing'
       path: '/soil-testing'
       fullPath: '/soil-testing'
       preLoaderRoute: typeof AuthenticatedSoilTestingRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/yield-prediction': {
+      id: '/_authenticated/yield-prediction'
+      path: '/yield-prediction'
+      fullPath: '/yield-prediction'
+      preLoaderRoute: typeof AuthenticatedYieldPredictionRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/soil-requests/': {
@@ -210,15 +288,23 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedCropRecommendationRoute: typeof AuthenticatedCropRecommendationRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedRbkRoute: typeof AuthenticatedRbkRoute
   AuthenticatedSoilTestingRoute: typeof AuthenticatedSoilTestingRoute
+  AuthenticatedYieldPredictionRoute: typeof AuthenticatedYieldPredictionRoute
   AuthenticatedSoilRequestsIdRoute: typeof AuthenticatedSoilRequestsIdRoute
   AuthenticatedSoilRequestsIndexRoute: typeof AuthenticatedSoilRequestsIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedCropRecommendationRoute: AuthenticatedCropRecommendationRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedRbkRoute: AuthenticatedRbkRoute,
   AuthenticatedSoilTestingRoute: AuthenticatedSoilTestingRoute,
+  AuthenticatedYieldPredictionRoute: AuthenticatedYieldPredictionRoute,
   AuthenticatedSoilRequestsIdRoute: AuthenticatedSoilRequestsIdRoute,
   AuthenticatedSoilRequestsIndexRoute: AuthenticatedSoilRequestsIndexRoute,
 }

@@ -1,13 +1,12 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Check, FileText, Phone } from "lucide-react";
-import { toast } from "sonner";
 import { one } from "@/components/FormParts";
 import { Page, RouteError, RouteNotFound } from "@/components/PageParts";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { requestDetailQueryOptions } from "@/lib/queries";
+import { openSoilFile } from "@/lib/soil-files";
 import { explainSoil, statusIndex, statusSteps } from "@/lib/soil";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -33,15 +32,6 @@ export const Route = createFileRoute("/_authenticated/soil-requests/$id")({
   notFoundComponent: RouteNotFound,
   component: RequestDetail,
 });
-
-export async function openSoilFile(path: string, failMessage: string) {
-  const { data, error } = await supabase.storage.from("soil-reports").createSignedUrl(path, 600);
-  if (error || !data) {
-    toast.error(failMessage);
-    return;
-  }
-  window.open(data.signedUrl, "_blank", "noopener");
-}
 
 function RequestDetail() {
   const { L, lang } = useI18n();
